@@ -272,9 +272,11 @@ export default function ProductosPage() {
             <div className="grid grid-cols-3 gap-3">
               <div>
                 <label className="block text-sm font-medium text-slate-700">Precio</label>
+                {/* INT-03 (Examen): el precio debe ser mayor a 0, igual que en el servidor */}
                 <input
                   type="number"
-                  min={0}
+                  min={0.01}
+                  step="0.01"
                   required
                   value={form.precio}
                   onChange={(e) => setForm({ ...form, precio: e.target.value })}
